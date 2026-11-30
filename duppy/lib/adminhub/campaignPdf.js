@@ -6,7 +6,7 @@ import { CAMPAIGN_PLATFORMS, ENGAGEMENT, FIELDS, compact, formatField, hours, pe
 // Branded campaign report: the same numbers as the portal page, in the
 // audit PDF's type and layout system.
 
-const hex = (h) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
+export const hex = (h) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
 const TRACK = rgb(0.13, 0.13, 0.13);
 const ACCENTS = ["#00fffc", "#ff5fa2", "#ffc94d", "#8efc09", "#b48cff", "#ff9f43"];
 const INNER = W - 2 * M;
@@ -15,7 +15,7 @@ const day = (iso, opts = { day: "numeric", month: "short", year: "numeric" }) =>
   iso ? new Date(`${new Date(iso).toISOString().slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" }) : "";
 
 // A row of number cards, `cols` per line.
-function tiles(doc, items, cols = 3) {
+export function tiles(doc, items, cols = 3) {
   const gap = 10;
   const w = (INNER - gap * (cols - 1)) / cols;
   for (let i = 0; i < items.length; i += cols) {
@@ -41,7 +41,7 @@ function tiles(doc, items, cols = 3) {
 }
 
 // A horizontal bar made of coloured parts, scaled against `max`.
-function bar(doc, x, y, width, parts, max, height = 8) {
+export function bar(doc, x, y, width, parts, max, height = 8) {
   doc.path(roundRect(x, y, width, height, height / 2), { color: TRACK });
   let at = x;
   for (const part of parts) {

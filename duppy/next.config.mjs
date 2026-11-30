@@ -17,6 +17,8 @@ const nextConfig = {
       "/a/[slug]/pdf": ["./lib/adminhub/fonts/**"],
       "/adminhub/clients/[id]/campaigns/[cid]/pdf": ["./lib/adminhub/fonts/**"],
       "/portal/campaigns/[cid]/pdf": ["./lib/adminhub/fonts/**"],
+      "/adminhub/clients/[id]/youtube/[rid]/pdf": ["./lib/adminhub/fonts/**"],
+      "/portal/youtube/[rid]/pdf": ["./lib/adminhub/fonts/**"],
     },
   },
   async headers() {

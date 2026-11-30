@@ -459,3 +459,35 @@
   .hub .cmp-kpis.two { grid-template-columns: minmax(0, 1fr); }
   .hub .cmp-kpi { padding: 14px 16px; }
 }
+
+/* ---------------------------------------------------- YouTube detail */
+.hub .yt-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
+.hub .yt-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.hub .yt-legend i { width: 10px; height: 10px; border-radius: 3px; }
+.hub .yt-bars { display: grid; gap: 10px; }
+.hub .yt-bar { display: grid; grid-template-columns: minmax(80px, 130px) minmax(0, 1fr) 64px; gap: 12px; align-items: center; font-size: 14px; }
+.hub .yt-bar b { text-align: right; font-variant-numeric: tabular-nums; }
+.hub .yt-video { display: grid; gap: 16px; padding: 18px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 6%, transparent); }
+.hub .yt-video .tag { color: var(--c); }
+.hub .yt-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 18px; }
+.hub .yt-stats div { display: grid; gap: 4px; }
+.hub .yt-stats b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.hub .yt-shorts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.hub .yt-short { display: grid; gap: 10px; align-content: start; padding: 16px; border-radius: 16px; border-top: 2px solid var(--c); background: rgb(255 255 255 / 0.03); }
+.hub .yt-short strong { font-family: var(--wide); font-weight: 800; font-size: 24px; letter-spacing: -0.03em; }
+.hub .yt-mini { display: flex; gap: 14px; font-size: 13px; color: var(--dim); }
+.hub .yt-audience { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.hub .yt-donut { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; align-items: center; }
+.hub .yt-donut .yt-legend { flex-direction: column; }
+.hub .yt-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.hub .yt-tags .cmp-chip { cursor: default; }
+.hub .yt-notes { display: grid; gap: 8px; margin: 0; padding-left: 18px; }
+@media (max-width: 860px) {
+  .hub .yt-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hub .yt-audience { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .hub .yt-donut { grid-template-columns: minmax(0, 1fr); }
+  .hub .yt-bar { grid-template-columns: 90px minmax(0, 1fr) 56px; }
+}
+.hub .yt-form { width: 100%; max-width: none; }

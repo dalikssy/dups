@@ -170,6 +170,20 @@ const SCHEMA = [
     stats jsonb not null default '{}'::jsonb
   )`,
   `create index if not exists hub_campaign_videos_idx on hub_campaign_videos (campaign_id)`,
+  // the language of a client's portal and PDFs
+  `alter table hub_clients add column if not exists language text not null default 'en'`,
+  // detailed YouTube Studio numbers, one report per date the data was taken
+  `create table if not exists hub_yt_reports (
+    id serial primary key,
+    client_id integer not null references hub_clients(id) on delete cascade,
+    as_of date not null,
+    data jsonb not null,
+    notes text,
+    created_by text,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now()
+  )`,
+  `create unique index if not exists hub_yt_reports_day_idx on hub_yt_reports (client_id, as_of)`,
 ];
 
 function ensureSchema() {
