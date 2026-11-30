@@ -5,6 +5,7 @@ import { hashPassword, newPassword } from "@/lib/portal/auth";
 export const CLIENT_STATUSES = ["active", "paused", "ended"];
 export const DELIVERABLE_STATUSES = ["in_progress", "review", "done"];
 export const PLATFORMS = ["tiktok", "instagram", "youtube"];
+export const LANGUAGES = ["en", "cs"];
 
 const clip = (value, max) => (typeof value === "string" && value.trim() ? value.trim().slice(0, max) : null);
 const isDate = (value) => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
@@ -39,7 +40,7 @@ async function exists(id) {
 // Everything about one client. forClient leaves out what only the team sees.
 export async function clientDetail(id, { forClient = false } = {}) {
   const rows = await sql`
-    select id, name, email, status, notes, last_login_at, created_at, (password_hash is not null) as has_password
+    select id, name, email, status, notes, language, last_login_at, created_at, (password_hash is not null) as has_password
     from hub_clients where id = ${id}`;
   const client = rows[0];
   if (!client) throw new HttpError(404, "Client not found.");
@@ -53,7 +54,7 @@ export async function clientDetail(id, { forClient = false } = {}) {
   ]);
   if (forClient) {
     return {
-      client: { name: client.name },
+      client: { name: client.name, language: client.language },
       deliverables: deliverables.map(({ assignee, ...d }) => d),
       stats,
       reports,
@@ -95,11 +96,13 @@ export async function updateClient(id, patch) {
   const status = CLIENT_STATUSES.includes(patch?.status) ? patch.status : null;
   // null leaves a field as it is; notes may be cleared with an empty string
   const notes = typeof patch?.notes === "string" ? patch.notes.slice(0, 5000) : null;
+  const language = LANGUAGES.includes(patch?.language) ? patch.language : null;
   await sql`
     update hub_clients set
       name = coalesce(${clip(patch?.name, 200)}, name),
       status = coalesce(${status}, status),
-      notes = coalesce(${notes}, notes)
+      notes = coalesce(${notes}, notes),
+      language = coalesce(${language}, language)
     where id = ${id}`;
 }
 

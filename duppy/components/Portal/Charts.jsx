@@ -1,5 +1,6 @@
 "use client";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { portalText } from "@/lib/portalText";
 
 export const PLATFORMS = [
   { key: "tiktok", label: "TikTok", color: "#00fffc" },
@@ -29,7 +30,7 @@ function series(rows, metric) {
   return [...weeks.values()].sort((a, b) => a.week.localeCompare(b.week));
 }
 
-function Chart({ title, data, platforms }) {
+function Chart({ title, data, platforms, t }) {
   return (
     <figure className="glass hub-chart">
       <figcaption className="row" style={{ justifyContent: "space-between" }}>
@@ -51,7 +52,7 @@ function Chart({ title, data, platforms }) {
             <YAxis tickFormatter={compact} stroke="#a3a3a3" tick={{ fontSize: 12 }} tickLine={false} axisLine={false} width={48} />
             <Tooltip
               formatter={(value, key) => [compact(value), platforms.find((p) => p.key === key)?.label || key]}
-              labelFormatter={(week) => `Week of ${shortDate(week)}`}
+              labelFormatter={(week) => t.weekOf(shortDate(week))}
               contentStyle={{ background: "#181818", border: "1px solid #333", borderRadius: 12, color: "#f7f7f7" }}
               cursor={{ stroke: "#555" }}
             />
@@ -66,7 +67,7 @@ function Chart({ title, data, platforms }) {
 }
 
 // Latest number per platform, with the change against the week before.
-function Tiles({ rows, platforms }) {
+function Tiles({ rows, platforms, t }) {
   return (
     <div className="hub-tiles">
       {platforms.map((p) => {
@@ -79,14 +80,14 @@ function Tiles({ rows, platforms }) {
             <span className="tag" style={{ color: p.color }}>{p.label}</span>
             <b>{compact(last?.followers)}</b>
             <span className="small muted">
-              followers
+              {t.followersWord}
               {delta != null && (
                 <span style={{ color: delta >= 0 ? "var(--energy)" : "var(--danger)" }}>
-                  {" "}· {delta >= 0 ? "+" : "−"}{compact(Math.abs(delta))} this week
+                  {" "}· {delta >= 0 ? "+" : "−"}{compact(Math.abs(delta))} {t.thisWeek}
                 </span>
               )}
             </span>
-            <span className="small muted">{compact(last?.views)} views this week</span>
+            <span className="small muted">{t.viewsThisWeek(compact(last?.views))}</span>
           </div>
         );
       })}
@@ -94,14 +95,15 @@ function Tiles({ rows, platforms }) {
   );
 }
 
-export default function Charts({ stats }) {
+export default function Charts({ stats, language }) {
+  const t = portalText(language).charts;
   const used = PLATFORMS.filter((p) => stats.some((r) => r.platform === p.key));
-  if (!used.length) return <p className="muted">No numbers yet. They appear here after the first weekly update.</p>;
+  if (!used.length) return <p className="muted">{t.empty}</p>;
   return (
     <div className="stack">
-      <Tiles rows={stats} platforms={used} />
-      <Chart title="Followers" data={series(stats, "followers")} platforms={used} />
-      <Chart title="Weekly views" data={series(stats, "views")} platforms={used} />
+      <Tiles rows={stats} platforms={used} t={t} />
+      <Chart title={t.followers} data={series(stats, "followers")} platforms={used} t={t} />
+      <Chart title={t.weeklyViews} data={series(stats, "views")} platforms={used} t={t} />
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { api } from "./api";
 import { Password } from "./Clients";
 import Charts, { PLATFORMS, shortDate } from "@/components/Portal/Charts";
 import { compact } from "@/lib/campaignFields";
+import YouTubeReports from "./YouTubeReports";
 
 const STATUS = [
   ["in_progress", "In progress"],
@@ -165,6 +166,17 @@ export default function ClientDetail({ id, admin }) {
             <option value="paused">Paused</option>
             <option value="ended">Ended</option>
           </select>
+          <select
+            className="field"
+            style={{ width: 150 }}
+            aria-label="Portal language"
+            title="Language of the client's portal and PDFs"
+            value={client.language || "en"}
+            onChange={(e) => run(() => api(`/clients/${id}`, { method: "PATCH", body: { language: e.target.value } }), "Portal language saved.")}
+          >
+            <option value="en">Portal: English</option>
+            <option value="cs">Portal: Čeština</option>
+          </select>
           {admin && <button className="btn" type="button" onClick={reset}>New portal password</button>}
         </div>
       </header>
@@ -187,6 +199,8 @@ export default function ClientDetail({ id, admin }) {
             <button className="btn primary" type="submit">Add deliverable</button>
           </form>
         </section>
+
+        <YouTubeReports clientId={id} />
 
         <section className="panel stack">
           <h2>Campaigns</h2>
